@@ -158,6 +158,22 @@ class Test(TestCase):
             def a(): pass
         ''', m.RedefinedWhileUnused)
 
+    def test_redefinedClassPropertySetter(self):
+        """
+        Test that a property and its setter named __class__ do not raise a
+        warning, since the decorator uses the earlier definition.
+        """
+        self.flakes('''
+        class A:
+            @property
+            def __class__(self):
+                return int
+
+            @__class__.setter
+            def __class__(self, value):
+                raise NotImplementedError()
+        ''')
+
     def test_redefinedIfElseFunction(self):
         """
         Test that shadowing a function definition twice in an if

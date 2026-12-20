@@ -1039,6 +1039,9 @@ class Checker:
 
             if isinstance(scope, ClassScope):
                 if name == '__class__':
+                    binding = scope.get(name)
+                    if binding is not None and self.scope is scope:
+                        binding.used = (self.scope, node)
                     return
                 elif can_access_class_vars is False:
                     # only generators used in a class scope can access the
